@@ -1,24 +1,16 @@
 import streamlit as st
+
+
+def _footer():
+    st.markdown(
+        '<div class="vb-footer">Created by <b>GHOTRA FIRM</b></div>',
+        unsafe_allow_html=True,
+    )
+
+
 def footer_home():
-    #logo_url = "https://i.ibb.co/4r5X1FY/apnacollege.png"
-           # <img src='{logo_url}' style='max-height:25px' />
-    st.markdown(f"""
-        <div style="margin-top:2rem; display:flex; gap:6px; justify-content:center; items-align:center">
-        <p style="font-weight:bold; color:white;"> Created by GHOTRA FIRM </p>  
- 
-        </div>
-                
-                """, unsafe_allow_html=True)
-    
+    _footer()
 
 
 def footer_dashboard():
-    #logo_url = "https://i.ibb.co/4r5X1FY/apnacollege.png"
-           # <img src='{logo_url}' style='max-height:25px' />
-    st.markdown(f"""
-        <div style="margin-top:2rem; display:flex; gap:6px; justify-content:center; items-align:center">
-        <p style="font-weight:bold; color:black;"> Created by GHOTRA FIRM </p>  
- 
-        </div>
-                
-                """, unsafe_allow_html=True)    
+    _footer()

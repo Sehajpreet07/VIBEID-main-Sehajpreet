@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#6C4CF5"
+backgroundColor = "#FAF9FF"
+secondaryBackgroundColor = "#F1EEFB"
+textColor = "#1D1B2E"
+borderColor = "#E7E3F5"
+baseRadius = "0.75rem"
+font = "DM Sans:https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+headingFont = "Bricolage Grotesque:https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap"
+
+[client]
+toolbarMode = "minimal"

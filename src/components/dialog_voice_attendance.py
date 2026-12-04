@@ -1,37 +1,36 @@
-import streamlit as st
-from src.pipelines.voice_pipeline import process_bulk_audio
-from src.database.config import supabase
-import pandas as pd
-from src.components.dialog_attendance_results import show_attendance_result
 from datetime import datetime
 
-@st.dialog("Voice Attendance")
-def voice_attendance_dialog(selected_subject_id):
+import pandas as pd
+import streamlit as st
 
-    st.write("Record audio of students saying 'I am present'. Then AI will recognize the students.")
+from src.pipelines.voice_pipeline import process_bulk_audio
+from src.database.config import supabase
+from src.components.dialog_attendance_results import show_attendance_result
+
+
+@st.dialog("Voice attendance", width="large")
+def voice_attendance_dialog(selected_subject_id):
+    st.caption("Record students saying \"I am present\" one after another. "
+               "Each voice is matched with the voice sample saved at registration.")
 
     audio_data = st.audio_input("Record classroom audio")
 
-    if st.button("Analyze Audio", use_container_width=True, type="primary"):
-
-        # ✅ Prevent error if no recording exists
+    if st.button("Check voices", use_container_width=True, type="primary", icon=":material/graphic_eq:"):
         if audio_data is None:
-            st.warning("⚠️ Please record audio first.")
+            st.warning("Please record the audio first.")
             return
 
-        with st.spinner("Processing Audio data..."):
-
+        with st.spinner("Matching voices..."):
             enrolled_res = (
                 supabase.table("subject_students")
                 .select("*, students(*)")
                 .eq("subject_id", selected_subject_id)
                 .execute()
             )
-
             enrolled_students = enrolled_res.data
 
             if not enrolled_students:
-                st.warning("No students enrolled in this course")
+                st.warning("No students are enrolled in this subject yet.")
                 return
 
             candidates_dict = {
@@ -41,17 +40,13 @@ def voice_attendance_dialog(selected_subject_id):
             }
 
             if not candidates_dict:
-                st.error("No enrolled students have voice profiles registered.")
+                st.error("None of the enrolled students have a voice sample yet.")
                 return
 
-            # Safe because audio exists
-            audio_bytes = audio_data.read()
-
-            detected_scores = process_bulk_audio(audio_bytes, candidates_dict)
+            detected_scores = process_bulk_audio(audio_data.read(), candidates_dict)
 
             results = []
             attendance_to_log = []
-
             current_timestamp = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
 
             for node in enrolled_students:
@@ -62,10 +57,9 @@ def voice_attendance_dialog(selected_subject_id):
                 results.append({
                     "Name": student["name"],
                     "ID": student["student_id"],
-                    "Source": str(score) if is_present else "-",
+                    "Source": f"{score:.2f}" if is_present else "-",
                     "Status": "✅ Present" if is_present else "❌ Absent",
                 })
-
                 attendance_to_log.append({
                     "student_id": student["student_id"],
                     "subject_id": selected_subject_id,
@@ -73,10 +67,7 @@ def voice_attendance_dialog(selected_subject_id):
                     "is_present": is_present,
                 })
 
-            st.session_state.voice_attendance_results = (
-                pd.DataFrame(results),
-                attendance_to_log,
-            )
+            st.session_state.voice_attendance_results = (pd.DataFrame(results), attendance_to_log)
 
     if st.session_state.get("voice_attendance_results"):
         st.divider()
