@@ -17,8 +17,7 @@ def home_screen():
             st.image("https://i.ibb.co/844D9Lrt/mascot-student.png", width=88)
             st.markdown(
                 '<div class="vb-portal-title">Student</div>'
-                '<div class="vb-portal-text">Sign in with your face, join classes with a code '
-                'and keep track of your attendance.</div>',
+                '<div class="vb-portal-text">Face login, join classes, track your attendance.</div>',
                 unsafe_allow_html=True,
             )
             if st.button("Student portal", type="primary", icon=":material/arrow_outward:",
@@ -31,8 +30,7 @@ def home_screen():
             st.image("https://i.ibb.co/CsmQQV6X/mascot-prof.png", width=88)
             st.markdown(
                 '<div class="vb-portal-title">Teacher</div>'
-                '<div class="vb-portal-text">Create subjects, take attendance from a class photo '
-                'or voice, and check records anytime.</div>',
+                '<div class="vb-portal-text">Photo or voice attendance, subjects and records.</div>',
                 unsafe_allow_html=True,
             )
             if st.button("Teacher portal", type="primary", icon=":material/arrow_outward:",

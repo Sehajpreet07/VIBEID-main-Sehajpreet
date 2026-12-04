@@ -253,7 +253,21 @@ def style_background_home():
     color: transparent;
     animation: vbShine 6s linear infinite;
 }
-.vb-hero-sub { max-width: 540px; margin: 0 auto; color: var(--ink-soft); font-size: 1.06rem; line-height: 1.6; }
+.vb-hero-sub {
+    margin: 0 auto;
+    color: var(--ink-soft);
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.vb-hero-sub span { color: var(--violet); position: relative; white-space: nowrap; }
+.vb-hero-sub span::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 8px; z-index: -1;
+    background: #ffd43b; opacity: .55; border-radius: 4px;
+    transform-origin: left; animation: vbMark 1s .6s ease both;
+}
+@keyframes vbMark { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .vb-hero-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
 .vb-hero-tags span {
     font-size: .82rem; font-weight: 600;
@@ -302,7 +316,7 @@ def style_background_home():
 .st-key-portal_student:hover [data-testid="stImage"] img,
 .st-key-portal_teacher:hover [data-testid="stImage"] img { transform: scale(1.06) rotate(-2deg); }
 .vb-portal-title { font-family: var(--display); font-weight: 750; font-size: 1.5rem; color: var(--ink); margin-top: .3rem; }
-.vb-portal-text { color: var(--ink-soft); font-size: .96rem; line-height: 1.55; min-height: 4.6em; }
+.vb-portal-text { color: var(--ink-soft); font-size: .96rem; line-height: 1.55; margin-bottom: .6rem; }
 </style>
 """,
         unsafe_allow_html=True,

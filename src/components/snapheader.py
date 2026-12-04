@@ -11,8 +11,7 @@ def show_header():
 <div class="vb-hero">
     <img class="vb-hero-logo" src="{LOGO_URL}" alt="VIBE ID logo" />
     <div class="vb-hero-title">VIBE <span>ID</span></div>
-    <div class="vb-hero-sub">Face and voice based attendance for classrooms.
-    Students sign in with their face, teachers mark the whole class from a photo or a short voice clip.</div>
+    <div class="vb-hero-sub">Smart attendance, in <span>one snap.</span></div>
     <div class="vb-hero-tags">
         <span>Face login</span>
         <span>Photo attendance</span>
